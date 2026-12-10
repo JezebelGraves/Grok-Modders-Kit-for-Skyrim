@@ -7,7 +7,7 @@ description: >-
 ---
 # What's here
 
-Use `whats-here --help`. Commands: `look`, `near`, `ref`, `effects`, `watch`. They only read. They do not launch the game, run console commands, or change anything.
+Use `whats-here --help`. Commands: `look`, `near`, `ref`, `effects`, `watch`. They only read. They do not launch the game, run console commands, load saves or change anything. A diagnostic request is not approval to launch or restart the game (see the launch-approval rule under Rules).
 
 On the bot's box, reach DevBench the same way as `devbench`:
 
@@ -29,6 +29,8 @@ whats-here watch --seconds 30 --json
 
 ## Rules
 - Read-only. Further disabling, removing, replacing or casting is outside this skill.
+- **Never launch or restart the game on your own.** Before every launch or restart, on any runtime (VR, SE, AE) and in any mode, ask approval for that specific launch and wait. Approval of earlier launches, plans or "continue" does not count. The one exception is a safe retry of an approved run that failed fast with nothing left behind, whose cause is found and fixed. The game must already be running for this skill. (WingedGuardian toolkit 4.4.2 rule.)
+- A menu being open does not always block reads: on Skyrim VR many DevBench reads work with a menu open, and `blockedBy` reports open menus. Check the actual response; a successful call proves the call ran, not that the game is simulating. (Toolkit 4.3.2.)
 - Preserve `gaps`, coverage, truncation and timestamps. Different calls are not one atomic snapshot.
 - Native refs/effects work without ToolkitProbe; VR gaze, shape bounds and some texture fields need the optional probe (DevBench 1.35+). The owner installs ToolkitProbe through their mod manager; this kit does not bundle the DLL. See `docs/TOOLKIT-PROBE.md` and `docs/whats-here.md`.
 - Never edit `modlist.txt`, `plugins.txt` or `loadorder.txt`. Ask before each plugin edit. Only the Installer bot writes to the PC, after a backup and a re-hash.
