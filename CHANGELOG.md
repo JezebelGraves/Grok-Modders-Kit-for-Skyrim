@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.3 — 2026-12-16
+
+Adds a modding knowledge base. No tools, scripts or third-party files changed.
+
+- **`knowledge-base/`** (new): general, reusable Skyrim SE/AE/VR modding knowledge, cleaned of personal details.
+  - `kb/safety-habits.md`: backup first, staged and SHA-256-verified installs, rollback, verify masters, MO2 only, never edit `plugins.txt` / `loadorder.txt` / `modlist.txt`.
+  - `kb/vr-vs-se.md`: VR vs SE/AE runtimes, SKSEVR, VR DLLs, VR Address Library, masters, ESL, and an SE-to-VR port checklist.
+  - `kb/crash-triage.md`: collecting and reading logs, crash and hang signatures, Papyrus log patterns, a read-only health check.
+  - `kb/kid-bos-spid.md`: where KID, BOS and SPID configs are read from by version, and their line syntax.
+  - `kb/update-safety.md`: updating frameworks safely and rolling back one mod at a time.
+  - `kb/plugins-papyrus-assets.md`: plugin edits, compiling Papyrus, assets, placement, live checks.
+  - `kb/adult-frameworks-technical.md`: SexLab, OStim and Devious Devices requirements and compatibility, as neutral technical notes.
+  - `PROMPT.md`: a prompt to paste into any assistant to load the knowledge base. `SCRUB-REPORT.md`: what was removed or generalized, by category.
+- **`skills/skyrim-vr-knowledge-base/`** (new): points an assistant at `knowledge-base/` at the start of a Skyrim task.
+- `LICENSE-NOTES.md` lists `knowledge-base/**` under the docs license (CC BY 4.0). README mentions the new folder. `SHA256SUMS` regenerated.
+
 ## v1.2 — 2026-12-10
 
 Refreshed the ten skills that had drafts, compared against WingedGuardian Skyrim AI Assistant Toolkit v4.4.4 and houseCARL 2.2.x. No tools, scripts or third-party files changed.

@@ -5,7 +5,7 @@
 | --- | --- | --- |
 | Scripts and tools: `tools/**` (incl. `install.sh`, `env.sh`, `bin/*`, `lib/boxkit.py`, `extras/*`), `install.bat`, `pc-setup/setup.ps1`, `pc-setup/setup.bat` and `templates/rollback.template.ps1` | **MIT** | `LICENSE` |
 | Attributed copies: `third-party/skyrim-ai-assistant-toolkit-4.2.0/**` (What's here + skyrim-winner, with noted adaptations) | **MIT** (Copyright (c) 2026 WingedGuardian) | that folder's `LICENSE`; [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) |
-| Docs, skills and templates: `*.md` at the top level, `docs/**`, `skills/**`, `templates/**` (except the rollback script) | **CC BY 4.0** | `LICENSE-docs` |
+| Docs, skills and templates: `*.md` at the top level, `docs/**`, `knowledge-base/**`, `skills/**`, `templates/**` (except the rollback script) | **CC BY 4.0** | `LICENSE-docs` |
 
 Copyright (c) 2026 Jezebel Graves.
 

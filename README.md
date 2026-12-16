@@ -48,6 +48,7 @@ More detail, including GOG and uninstall, is in [INSTALL.md](INSTALL.md).
 | [`pc-setup/`](pc-setup/) | Windows `setup.bat` + `setup.ps1` for the gaming PC: Python, Git, Tailscale, OpenSSH Server, folders, SE/AE or VR game check, bot public key, read-only path detection |
 | [`tools/`](tools/) | Box tools: `logsum`, `tomd`, `chunk`, `digest-watch`, `boxkit`, `devbench`, `whats-here`, `skyrim-winner`, `psenc`, `socks5nc`, optional CLI wrappers; `install.sh`, `env.sh`, hash-pinned `requirements.txt` |
 | [`skills/`](skills/) | Grok Bot skills (`SKILL.md` each), including What's here, triage, saves, NIF, audio and BSA |
+| [`knowledge-base/`](knowledge-base/README.md) | Modding knowledge base (v1.3): VR vs SE/AE differences, crash and log triage, KID/BOS/SPID configs, update safety, backup-first habits, plus a paste-in [`PROMPT.md`](knowledge-base/PROMPT.md) and the `skyrim-vr-knowledge-base` skill |
 | [`third-party/`](third-party/) | Attributed MIT copies (WingedGuardian toolkit 4.2.0 What's here + skyrim-winner) |
 | [`templates/`](templates/) | `LOCATIONS.example.md`, `CHANGES.template.md`, `SHA256SUMS-HOWTO.md`, `rollback.template.ps1`, `papyrus.toml`, bot-roster role cards |
 | [`LICENSE`](LICENSE) / [`LICENSE-docs`](LICENSE-docs) / [`LICENSE-NOTES.md`](LICENSE-NOTES.md) / [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | MIT for code, CC BY 4.0 for docs; third-party license notes |
