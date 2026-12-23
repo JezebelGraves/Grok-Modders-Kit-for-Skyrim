@@ -28,7 +28,7 @@ Nothing in this kit is a mod, and nothing it installs goes into your game or mod
 
 ## Part 1: the Windows PC
 
-1. **Download** the latest release zip from https://github.com/JezebelGraves/Grok-Modders-Kit-for-Skyrim/releases (or Code > Download ZIP).
+1. **Download** the latest release zip from https://github.com/JezebelGraves/Grok-Modders-Kit-for-Skyrim/releases (or Code > Download ZIP). Release assets are named `Grok-Modders-Kit-for-Skyrim-v<VERSION>.zip`.
 2. **Unzip the whole kit** to any folder, for example `%USERPROFILE%\Downloads\Grok-Modders-Kit-for-Skyrim`. Keep the folder structure: `install.bat` needs the `pc-setup` folder next to it. If Windows marks the files as downloaded from the internet, right-click the zip > Properties > Unblock before unzipping.
 3. **Optional preview:** open a Command Prompt in that folder and run `install.bat -DryRun`. It walks through every question and changes nothing.
 4. **Double-click `install.bat`.** It:
@@ -58,7 +58,10 @@ Everything is logged to `pc-setup\setup-log.txt`. The log never contains key con
 ## Part 2: the bot's box
 
 ```bash
-unzip Grok-Modders-Kit-for-Skyrim.zip -d Grok-Modders-Kit-for-Skyrim
+# Use the release asset you downloaded. GitHub names it
+# Grok-Modders-Kit-for-Skyrim-v<VERSION>.zip (for example v1.3).
+# The archive already contains a Grok-Modders-Kit-for-Skyrim/ folder.
+unzip <KIT_ZIP>
 cd Grok-Modders-Kit-for-Skyrim
 sha256sum -c SHA256SUMS
 bash tools/install.sh --skills-dir <YOUR_SKILLS_FOLDER>

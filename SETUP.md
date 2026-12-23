@@ -10,8 +10,11 @@ This walks you through connecting a Grok Bot to **your own** modding PC and inst
 
 ### A1. Unpack and verify the kit
 ```bash
-mkdir -p ~/grok-modding-kit && cd ~/grok-modding-kit
-unzip /path/to/grok-modding-kit.zip -d ..        # or copy the folder here
+# Use the release asset you downloaded. GitHub names it
+# Grok-Modders-Kit-for-Skyrim-v<VERSION>.zip (for example v1.3).
+# The archive already contains a Grok-Modders-Kit-for-Skyrim/ folder.
+unzip /path/to/<KIT_ZIP>
+cd Grok-Modders-Kit-for-Skyrim
 sha256sum -c SHA256SUMS
 ```
 
@@ -24,7 +27,7 @@ sha256sum -c SHA256SUMS        # must still pass after install
 What this does, in one step:
 1. creates `tools/venv` **inside the kit**, installs the hash-pinned packages from `tools/requirements.txt` (`--require-hashes`) and adds `tools/lib` to the venv so `from boxkit import guarded_get` works;
 2. adds `source <kit>/tools/env.sh` to `~/.bashrc` and `~/.profile` (skip with `--no-shell-rc`), which puts `tools/bin` on PATH;
-3. copies `skills/*` into the folder you chose (existing different copies are backed up to `<name>.bak-<timestamp>`); without `--skills-dir` it asks, or skips when non-interactive (`GROK_SKILLS_DIR` also works);
+3. copies `skills/*` into the folder you chose. Existing copies that differ are kept unless you pass `--force-skills` (then they are backed up to `<name>.bak-<timestamp>` and replaced). On an interactive terminal without `--force-skills` it asks first. Without `--skills-dir` it asks, or skips when non-interactive (`GROK_SKILLS_DIR` also works);
 4. smoke-tests the tools.
 
 It **never edits tracked kit files**: `tomd`, `chunk` and `digest-watch` keep `#!/usr/bin/env python3` and re-run themselves under `tools/venv` (override with `KIT_VENV`), so `SHA256SUMS` keeps verifying. It only creates untracked `tools/venv/`, `tools/cache/` and optionally `tools/bin/rtk` (all in `.gitignore`). Optional third-party CLIs go in `tools/vendor/` (see `docs/OPTIONAL-CLIS.md`).
@@ -127,13 +130,14 @@ Not tested on a real Windows PC yet; read the script before running it. Manual s
 
 `install.sh --skills-dir DIR` already copied them to `DIR/<name>/`. Each folder is one skill with a `SKILL.md` (front matter `name` + `description`, then instructions). Point your bot's skills/workflows folder at `DIR`, or add them as saved skills/workflows in your Grok Bot (or paste the file and ask the bot to save it as a skill). Suggested order:
 
-1. `box-token-saving-tools` (tells the bot to use the tools from Part A)
-2. `getting-started-skyrim-modding` (first session)
-3. `remote-skyrim-modding-session` (every later session)
-4. `housecarl-data-layer-modding` (only if you install houseCARL)
-5. `devbench-gfx-menu-testing` (only if you install DevBench + DevBench GFx)
-6. `skyrim-whats-here` (only if you install DevBench; optional ToolkitProbe adds gaze and bounds)
-7. `triage-and-conflicts`, `skyrim-save`, `skyrim-nif`, `skyrim-audio`, `skyrim-bsa` as needed
+1. `skyrim-vr-knowledge-base` (load at the start of a Skyrim task; points at `knowledge-base/`)
+2. `box-token-saving-tools` (tells the bot to use the tools from Part A)
+3. `getting-started-skyrim-modding` (first session)
+4. `remote-skyrim-modding-session` (every later session)
+5. `housecarl-data-layer-modding` (only if you install houseCARL)
+6. `devbench-gfx-menu-testing` (only if you install DevBench + DevBench GFx)
+7. `skyrim-whats-here` (only if you install DevBench; optional ToolkitProbe adds gaze and bounds)
+8. `triage-and-conflicts`, `skyrim-save`, `skyrim-nif`, `skyrim-audio`, `skyrim-bsa` as needed
 
 Then tell the bot what to remember: your PC alias, game edition(s), MO2 instance path, profile name, `<STAGING_DIR>`, `<BACKUP_DIR>`, and which bot is the Installer (see `templates/bot-roster/`).
 

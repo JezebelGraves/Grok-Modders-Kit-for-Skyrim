@@ -4,7 +4,9 @@
 #   bash tools/install.sh [--skills-dir DIR] [--no-shell-rc] [--force-skills]
 #
 #   --skills-dir DIR   copy skills/* into DIR/<skill-name>/ (or set GROK_SKILLS_DIR).
-#                      Existing different copies are backed up to DIR/<name>.bak-<timestamp>.
+#                      Existing copies that differ are kept unless --force-skills.
+#                      --force-skills backs them up to DIR/<name>.bak-<timestamp> and replaces them.
+#                      On an interactive terminal without --force-skills you are asked first.
 #                      If omitted on an interactive terminal you are asked; otherwise skipped.
 #   --no-shell-rc      don't add `source .../tools/env.sh` to ~/.bashrc and ~/.profile
 #   RTK_SRC=/path/to/rtk   also copy + SHA-256-verify the rtk oss 1.2.0 binary
@@ -33,7 +35,7 @@ while [[ $# -gt 0 ]]; do
     --skills-dir=*) SKILLS_DIR="${1#*=}"; shift ;;
     --no-shell-rc) SHELL_RC=0; shift ;;
     --force-skills) FORCE_SKILLS=1; shift ;;
-    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,23p' "$0"; exit 0 ;;
     *) echo "install.sh: unknown option $1" >&2; exit 2 ;;
   esac
 done
@@ -81,10 +83,19 @@ if [[ -n "$SKILLS_DIR" ]]; then
   TS="$(date +%Y%m%d-%H%M%S)"
   for s in "$KIT_HOME"/skills/*/; do
     n="$(basename "$s")"; dst="$SKILLS_DIR/$n"
-    if [[ -d "$dst" ]] && ! diff -rq "$s" "$dst" >/dev/null 2>&1; then
-      if [[ $FORCE_SKILLS -eq 0 && -t 0 ]]; then
-        read -r -p "   $dst exists and differs. Back it up and replace? [y/N] " ans || ans=n
-        [[ "$ans" == [yY]* ]] || { echo "   kept $dst"; continue; }
+    if [[ -d "$dst" ]]; then
+      if diff -rq "$s" "$dst" >/dev/null 2>&1; then
+        echo "   unchanged $n"
+        continue
+      fi
+      if [[ $FORCE_SKILLS -eq 0 ]]; then
+        if [[ -t 0 ]]; then
+          read -r -p "   $dst exists and differs. Back it up and replace? [y/N] " ans || ans=n
+          [[ "$ans" == [yY]* ]] || { echo "   kept $dst"; continue; }
+        else
+          echo "   kept $dst (differs; pass --force-skills to replace)"
+          continue
+        fi
       fi
       mv "$dst" "$dst.bak-$TS"; echo "   backed up $dst -> $dst.bak-$TS"
     fi

@@ -30,6 +30,7 @@ Everything the kit gives an end user, one line each. `install.sh` sets up the to
 - `setup.bat` + `setup.ps1`: one guided, ask-first (default No) setup of the gaming PC: Python 3, Git, Tailscale, OpenSSH Server + firewall, toolkit/staging/backups folders, game edition check (game folder, exe version, SKSE64 or SKSEVR loader, optional `game-profile.txt`), the bot's public key with locked ACLs, and a read-only summary of Tailscale IP, sshd and detected MO2/Skyrim paths; `-DryRun` supported.
 
 ## Skills (`skills/`)
+- `skyrim-vr-knowledge-base`: load at the start of a Skyrim SE/AE/VR task; points at `knowledge-base/` (VR vs SE/AE, crash triage, KID/BOS/SPID, update safety, backup-first habits).
 - `getting-started-skyrim-modding`: first conversation; connect to the PC, one read-only mass-fix triage, one ranked fix list, guardrails and a retro-hacker warning voice.
 - `remote-skyrim-modding-session`: start of every later session; connect, pre-launch checks, toolkit check, DevBench.
 - `housecarl-data-layer-modding`: safe use of the houseCARL MCP server for records, conflicts and patches.
