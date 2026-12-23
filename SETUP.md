@@ -127,13 +127,14 @@ Not tested on a real Windows PC yet; read the script before running it. Manual s
 
 `install.sh --skills-dir DIR` already copied them to `DIR/<name>/`. Each folder is one skill with a `SKILL.md` (front matter `name` + `description`, then instructions). Point your bot's skills/workflows folder at `DIR`, or add them as saved skills/workflows in your Grok Bot (or paste the file and ask the bot to save it as a skill). Suggested order:
 
-1. `box-token-saving-tools` (tells the bot to use the tools from Part A)
-2. `getting-started-skyrim-modding` (first session)
-3. `remote-skyrim-modding-session` (every later session)
-4. `housecarl-data-layer-modding` (only if you install houseCARL)
-5. `devbench-gfx-menu-testing` (only if you install DevBench + DevBench GFx)
-6. `skyrim-whats-here` (only if you install DevBench; optional ToolkitProbe adds gaze and bounds)
-7. `triage-and-conflicts`, `skyrim-save`, `skyrim-nif`, `skyrim-audio`, `skyrim-bsa` as needed
+1. `skyrim-vr-knowledge-base` (load at the start of a Skyrim task; points at `knowledge-base/`)
+2. `box-token-saving-tools` (tells the bot to use the tools from Part A)
+3. `getting-started-skyrim-modding` (first session)
+4. `remote-skyrim-modding-session` (every later session)
+5. `housecarl-data-layer-modding` (only if you install houseCARL)
+6. `devbench-gfx-menu-testing` (only if you install DevBench + DevBench GFx)
+7. `skyrim-whats-here` (only if you install DevBench; optional ToolkitProbe adds gaze and bounds)
+8. `triage-and-conflicts`, `skyrim-save`, `skyrim-nif`, `skyrim-audio`, `skyrim-bsa` as needed
 
 Then tell the bot what to remember: your PC alias, game edition(s), MO2 instance path, profile name, `<STAGING_DIR>`, `<BACKUP_DIR>`, and which bot is the Installer (see `templates/bot-roster/`).
 

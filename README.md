@@ -3,7 +3,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs)
 
-A starter kit for running a **Grok Bot** as a careful Skyrim modding assistant (**v1.1**). The bot works from its own Linux box, reaches **your own** Windows modding PC over Tailscale + SSH, diagnoses read-only first, and changes things only through a staged, SHA-256-verified, rollback-ready workflow that you approve.
+A starter kit for running a **Grok Bot** as a careful Skyrim modding assistant (**v1.3**). The bot works from its own Linux box, reaches **your own** Windows modding PC over Tailscale + SSH, diagnoses read-only first, and changes things only through a staged, SHA-256-verified, rollback-ready workflow that you approve.
 
 > **No game mods are redistributed here.** This repository contains original instructions, skills, templates and small wrapper scripts, plus a few **attributed MIT copies** from WingedGuardian's Skyrim AI Assistant Toolkit v4.2.0 (`whats-here` and `skyrim-winner`; see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). It ships no plugins, meshes, textures, archives or third-party binaries (including no ToolkitProbe DLL). Get mods and tools from their official pages (for mods, the [Nexus Mods](https://www.nexusmods.com/) page of each mod) and respect each author's permissions.
 
@@ -47,7 +47,7 @@ More detail, including GOG and uninstall, is in [INSTALL.md](INSTALL.md).
 | [`docs/`](docs/) | Workflow and safety rules, installer runbook, remote session, DevBench API, What's here, ToolkitProbe (docs only), optional CLIs, Creation Kit for VR |
 | [`pc-setup/`](pc-setup/) | Windows `setup.bat` + `setup.ps1` for the gaming PC: Python, Git, Tailscale, OpenSSH Server, folders, SE/AE or VR game check, bot public key, read-only path detection |
 | [`tools/`](tools/) | Box tools: `logsum`, `tomd`, `chunk`, `digest-watch`, `boxkit`, `devbench`, `whats-here`, `skyrim-winner`, `psenc`, `socks5nc`, optional CLI wrappers; `install.sh`, `env.sh`, hash-pinned `requirements.txt` |
-| [`skills/`](skills/) | Grok Bot skills (`SKILL.md` each), including What's here, triage, saves, NIF, audio and BSA |
+| [`skills/`](skills/) | Grok Bot skills (`SKILL.md` each), including What's here, triage, saves, NIF, audio, BSA and the v1.3 knowledge-base skill |
 | [`knowledge-base/`](knowledge-base/README.md) | Modding knowledge base (v1.3): VR vs SE/AE differences, crash and log triage, KID/BOS/SPID configs, update safety, backup-first habits, plus a paste-in [`PROMPT.md`](knowledge-base/PROMPT.md) and the `skyrim-vr-knowledge-base` skill |
 | [`third-party/`](third-party/) | Attributed MIT copies (WingedGuardian toolkit 4.2.0 What's here + skyrim-winner) |
 | [`templates/`](templates/) | `LOCATIONS.example.md`, `CHANGES.template.md`, `SHA256SUMS-HOWTO.md`, `rollback.template.ps1`, `papyrus.toml`, bot-roster role cards |
