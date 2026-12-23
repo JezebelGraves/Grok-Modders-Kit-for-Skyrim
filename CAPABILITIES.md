@@ -43,6 +43,7 @@ Everything the kit gives an end user, one line each. `install.sh` sets up the to
 - `box-token-saving-tools`: always summarize/convert/chunk before reading; bounded web fetches.
 
 ## Docs (`docs/`)
+- `BEGINNERS-GUIDE.md`: plain-language first-time setup, tools and skills, common first fixes, VR lessons, and a glossary.
 - `WORKFLOW.md`: roles, hard PC rules, staging, SHA-256 verify, backups/rollback, hands-off load order.
 - `INSTALLER-RUNBOOK.md`: step-by-step backup -> deploy -> re-hash -> confirm lists -> rollback.
 - `REMOTE-SESSION.md`: every-session Tailscale + SSH routine and common fixes.

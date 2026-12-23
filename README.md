@@ -5,6 +5,8 @@
 
 A starter kit for running a **Grok Bot** as a careful Skyrim modding assistant (**v1.1**). The bot works from its own Linux box, reaches **your own** Windows modding PC over Tailscale + SSH, diagnoses read-only first, and changes things only through a staged, SHA-256-verified, rollback-ready workflow that you approve.
 
+**New to Skyrim modding?** Start with the plain-language **[Beginner's guide](docs/BEGINNERS-GUIDE.md)**. It explains first-time setup, every tool and skill, common first crashes, and the words modders use.
+
 > **No game mods are redistributed here.** This repository contains original instructions, skills, templates and small wrapper scripts, plus a few **attributed MIT copies** from WingedGuardian's Skyrim AI Assistant Toolkit v4.2.0 (`whats-here` and `skyrim-winner`; see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). It ships no plugins, meshes, textures, archives or third-party binaries (including no ToolkitProbe DLL). Get mods and tools from their official pages (for mods, the [Nexus Mods](https://www.nexusmods.com/) page of each mod) and respect each author's permissions.
 
 ## Install
@@ -42,6 +44,7 @@ More detail, including GOG and uninstall, is in [INSTALL.md](INSTALL.md).
 | Path | What |
 | --- | --- |
 | [`install.bat`](install.bat) / [`INSTALL.md`](INSTALL.md) | Windows installer for the modding PC (asks SE/AE or VR) and its step-by-step instructions |
+| [`docs/BEGINNERS-GUIDE.md`](docs/BEGINNERS-GUIDE.md) | Plain-language guide for someone who has never modded Skyrim |
 | [`QUICKSTART.md`](QUICKSTART.md) / [`SETUP.md`](SETUP.md) | Short path / full step-by-step setup for a new user |
 | [`CAPABILITIES.md`](CAPABILITIES.md) | One line per tool, skill, doc and template |
 | [`docs/`](docs/) | Workflow and safety rules, installer runbook, remote session, DevBench API, What's here, ToolkitProbe (docs only), optional CLIs, Creation Kit for VR |
