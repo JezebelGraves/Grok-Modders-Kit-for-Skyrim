@@ -44,7 +44,6 @@ More detail, including GOG and uninstall, is in [INSTALL.md](INSTALL.md).
 | Path | What |
 | --- | --- |
 | [`install.bat`](install.bat) / [`INSTALL.md`](INSTALL.md) | Windows installer for the modding PC (asks SE/AE or VR) and its step-by-step instructions |
-| [`docs/BEGINNERS-GUIDE.md`](docs/BEGINNERS-GUIDE.md) | Plain-language guide for someone who has never modded Skyrim |
 | [`QUICKSTART.md`](QUICKSTART.md) / [`SETUP.md`](SETUP.md) | Short path / full step-by-step setup for a new user |
 | [`CAPABILITIES.md`](CAPABILITIES.md) | One line per tool, skill, doc and template |
 | [`docs/`](docs/) | Workflow and safety rules, installer runbook, remote session, DevBench API, What's here, ToolkitProbe (docs only), optional CLIs, Creation Kit for VR |
