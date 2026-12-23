@@ -64,10 +64,6 @@ e50909af17e2c3a09d0f8f205ec738460a6c1a0a1cb97118107844bdde4023ae  ./templates/bo
 128b21d53e45a2973b5f9d3154a528da36d8f72bded4c12332dcf0f014bbbaab  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/skyrim-winner.test.js
 739cc7f013218a1331f09a20c24dc7ff1f0e222daca0a80d505d67b63bddaad5  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats-here.py
 8d66dfe06084451a4129f988edada96beae28892e02d4383209f9b60e9f11dc1  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/__init__.py
-caeb821d3b3a54d75a24c343ca9229c8e099b503fccbb347fc8b7d037c0b88dd  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/__pycache__/__init__.cpython-312.pyc
-ac50d6b9ccb6b22c0669bb1e2acc03b1a876e0b259b6187d149a75cd0f6cfb59  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/__pycache__/cli.cpython-312.pyc
-f0930785c7bb95ac58d929f6bd0331c983ee1b394f44827339180f634df91561  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/__pycache__/enrichment.cpython-312.pyc
-a1d3d31be3e8e56638774c4dd822b4f3611468109f72ba5371b6c088c9dec32b  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/__pycache__/transport.cpython-312.pyc
 032d11cbbd74317611e8bc7d29a16d60dcc214f1f82f17990b8c476af9f54759  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/cli.py
 d7b2f4fa2e95dff916d6e2ce36f820dff54ed6ef2ec6bce17d9aa4068f785dc0  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/enrichment.py
 39ae5e5463e9493a2c8e71f5950bdf6ae242e244283ff05a665d2895b4592e59  ./third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/whats_here/inventory.py
