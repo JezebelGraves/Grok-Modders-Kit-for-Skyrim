@@ -10,8 +10,11 @@ This walks you through connecting a Grok Bot to **your own** modding PC and inst
 
 ### A1. Unpack and verify the kit
 ```bash
-mkdir -p ~/grok-modding-kit && cd ~/grok-modding-kit
-unzip /path/to/grok-modding-kit.zip -d ..        # or copy the folder here
+# Use the release asset you downloaded. GitHub names it
+# Grok-Modders-Kit-for-Skyrim-v<VERSION>.zip (for example v1.3).
+# The archive already contains a Grok-Modders-Kit-for-Skyrim/ folder.
+unzip /path/to/<KIT_ZIP>
+cd Grok-Modders-Kit-for-Skyrim
 sha256sum -c SHA256SUMS
 ```
 

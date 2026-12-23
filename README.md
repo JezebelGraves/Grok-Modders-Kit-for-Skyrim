@@ -20,7 +20,11 @@ The kit has two halves: the **Windows modding PC** (where Skyrim runs) and the *
 
 **On the bot's box (Linux):**
 ```bash
-unzip Grok-Modders-Kit-for-Skyrim.zip -d Grok-Modders-Kit-for-Skyrim && cd Grok-Modders-Kit-for-Skyrim
+# Use the release asset you downloaded. GitHub names it
+# Grok-Modders-Kit-for-Skyrim-v<VERSION>.zip (for example v1.3).
+# The archive already contains a Grok-Modders-Kit-for-Skyrim/ folder.
+unzip <KIT_ZIP>
+cd Grok-Modders-Kit-for-Skyrim
 sha256sum -c SHA256SUMS
 bash tools/install.sh --skills-dir <YOUR_SKILLS_FOLDER>
 ```
