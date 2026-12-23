@@ -27,7 +27,7 @@ sha256sum -c SHA256SUMS        # must still pass after install
 What this does, in one step:
 1. creates `tools/venv` **inside the kit**, installs the hash-pinned packages from `tools/requirements.txt` (`--require-hashes`) and adds `tools/lib` to the venv so `from boxkit import guarded_get` works;
 2. adds `source <kit>/tools/env.sh` to `~/.bashrc` and `~/.profile` (skip with `--no-shell-rc`), which puts `tools/bin` on PATH;
-3. copies `skills/*` into the folder you chose (existing different copies are backed up to `<name>.bak-<timestamp>`); without `--skills-dir` it asks, or skips when non-interactive (`GROK_SKILLS_DIR` also works);
+3. copies `skills/*` into the folder you chose. Existing copies that differ are kept unless you pass `--force-skills` (then they are backed up to `<name>.bak-<timestamp>` and replaced). On an interactive terminal without `--force-skills` it asks first. Without `--skills-dir` it asks, or skips when non-interactive (`GROK_SKILLS_DIR` also works);
 4. smoke-tests the tools.
 
 It **never edits tracked kit files**: `tomd`, `chunk` and `digest-watch` keep `#!/usr/bin/env python3` and re-run themselves under `tools/venv` (override with `KIT_VENV`), so `SHA256SUMS` keeps verifying. It only creates untracked `tools/venv/`, `tools/cache/` and optionally `tools/bin/rtk` (all in `.gitignore`). Optional third-party CLIs go in `tools/vendor/` (see `docs/OPTIONAL-CLIS.md`).
