@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the kit
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS
+        run: sha256sum -c SHA256SUMS
+
+      - name: Shell syntax of install.sh and bash wrappers
+        run: |
+          set -euo pipefail
+          bash -n tools/install.sh
+          bash -n tools/env.sh
+          for f in \
+            tools/bin/champollion \
+            tools/bin/dream_archivetool \
+            tools/bin/logsum \
+            tools/bin/skyrim-winner \
+            tools/bin/spriggit \
+            third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/skyrim-winner.sh
+          do
+            bash -n "$f"
+            echo "bash -n ok: $f"
+          done
+
+      - name: Python tests
+        run: python3 tools/tests/test_whats_here.py
+
+      - name: Node tests for skyrim-winner
+        run: node --test third-party/skyrim-ai-assistant-toolkit-4.2.0/tools/skyrim-winner.test.js
+
+      - name: Parse pc-setup/setup.ps1
+        shell: pwsh
+        run: |
+          $errors = $null
+          $tokens = $null
+          $path = Join-Path $pwd 'pc-setup/setup.ps1'
+          [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors)
+          if ($errors -and $errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          Write-Host "setup.ps1 parse ok"
